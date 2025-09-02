@@ -1,0 +1,97 @@
+/* Partners Page Styles */
+.btn.style1 {
+    background-color: var(--bs-primary);
+    color: white;
+    border: 1px solid var(--bs-primary);
+    transition: all 0.3s ease;
+}
+.btn.style1:hover {
+    background-color: transparent;
+    color: var(--bs-primary);
+    border: 1px solid var(--bs-primary);
+}
+.btn.style2 {
+    background-color: transparent;
+    color: var(--bs-primary);
+    border: 1px solid var(--bs-primary);
+    transition: all 0.3s ease;
+}
+.btn.style2:hover {
+    background-color: var(--bs-primary);
+    color: white;
+    border: 1px solid var(--bs-primary);
+}
+.btn.style2.disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+.partner-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.partner-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15) !important;
+}
+.stats-item h3 {
+    font-weight: 700;
+    font-size: 2rem;
+}
+
+/* --- Styles pour forcer la pagination horizontale --- */
+
+/* Utilise la classe `pagination-wrapper` sur la `nav` et la `pagination-container` sur le div interne */
+.pagination-wrapper,
+.pagination-container {
+    display: flex !important; /* Force le comportement flex */
+    justify-content: center !important; /* Centre horizontalement */
+    align-items: center !important; /* Centre verticalement (si les éléments ont des hauteurs différentes) */
+    width: 100%; /* S'assure que le conteneur prend toute la largeur */
+}
+
+/* Cible directement la liste `ul.pagination` générée par Laravel/Bootstrap */
+.pagination-wrapper .pagination-container .pagination {
+    display: flex !important; /* Essentiel pour la disposition horizontale */
+    flex-direction: row !important; /* Force la direction en ligne */
+    flex-wrap: wrap !important; /* Permet aux éléments de passer à la ligne sur de petits écrans */
+    list-style: none !important; /* Supprime les puces par défaut des listes */
+    padding: 0 !important; /* Supprime le padding par défaut des ul */
+    margin: 0 !important; /* Supprime le margin par défaut des ul */
+}
+
+/* Cible les éléments de liste individuels (`li.page-item`) */
+.pagination-wrapper .pagination-container .pagination .page-item {
+    display: inline-flex !important; /* Rend les éléments flex-inline pour un alignement facile */
+    margin: 0 4px !important; /* Ajoute un espacement entre les numéros de page */
+}
+
+/* Cible les liens de pagination (`a.page-link`) */
+.pagination-wrapper .pagination-container .pagination .page-item .page-link {
+    color: var(--bs-primary);
+    border: 1px solid #dee2e6;
+    border-radius: 4px; /* Rend les coins légèrement arrondis */
+    padding: 0.5rem 0.75rem; /* Ajuste le padding pour une meilleure taille */
+    text-decoration: none; /* Supprime le soulignement par défaut */
+    display: block; /* S'assure que le lien occupe tout l'espace de l'élément li */
+    transition: all 0.3s ease; /* Pour une animation douce au survol */
+}
+
+/* Styles pour l'état actif et survol */
+.pagination-wrapper .pagination-container .pagination .page-item.active .page-link {
+    background-color: var(--bs-primary) !important;
+    border-color: var(--bs-primary) !important;
+    color: white !important;
+}
+
+.pagination-wrapper .pagination-container .pagination .page-item .page-link:hover {
+    background-color: #f8f9fa !important;
+    border-color: #dee2e6 !important;
+    color: var(--bs-primary) !important; /* La couleur primaire de Bootstrap */
+}
+
+/* Style pour les liens désactivés */
+.pagination-wrapper .pagination-container .pagination .page-item.disabled .page-link {
+    color: #6c757d !important;
+    background-color: #fff !important;
+    border-color: #dee2e6 !important;
+    cursor: not-allowed !important;
+}

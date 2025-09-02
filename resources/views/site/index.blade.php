@@ -1,0 +1,12 @@
+@extends('layouts.site.layout')
+@section('content')
+@include('site.fragments.banner_slider')
+@include('site.fragments.hotel_search')
+@include('site.fragments.how')
+@include('site.fragments.categories_area')
+@include('site.fragments.room_area_grid')
+@include('site.fragments.room_area_slider')
+@include('site.fragments.solutions')
+@include('site.fragments.faq_area')
+@include('site.fragments.testimonial_area')
+@endSection
